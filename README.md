@@ -1,10 +1,7 @@
-# ANNEVO (v2.3.3)
-**The training code has been open-sourced and is available in [`model_training`](model_training/).**
-
+# ANNEVO (v2.3.4)
 **Note: The ANNEVO model branches follow the NCBI Taxonomy classification. The name *Magnoliopsida* should not be interpreted as traditional dicotyledons. In NCBI Taxonomy (TaxID: 3398), Magnoliopsida represents flowering plants (angiosperms) and includes both monocots and dicots.**
 ## Recent Updates
-1. Open-sourced the training code, available in [`model_training`](model_training/).
-2. Added optional LZF compression for intermediate prediction H5 datasets. Compression is disabled by default and reduces prediction-file size without changing the final GFF output, but increases runtime due to the additional compression overhead.
+Fixed a gene decoding bug under NumPy 2.x where summing per-base probabilities in `float16` could underestimate gene and CDS scores and incorrectly filter out long genes. Decoding now sums these probabilities in double precision. Annotations decoded in the recommended environment with NumPy 1.26.4 are unaffected by this bug. Existing H5 prediction files can be reused with `decoding.py` to regenerate affected annotations. See the [NumPy 2.0 migration guide](https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html#changes-to-numpy-data-type-promotion) for details on the change in scalar type promotion.
 
 ## Quick version check
 In the current version of ANNEVO, the BUSCO score for the **RefSeq human genome** annotation is shown as follows. In other performance evaluations of ANNEVO, this value can be used to check whether the latest version of ANNEVO was used.

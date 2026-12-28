@@ -111,7 +111,8 @@ def calculate_gene_score(gene_structure, predictions, CDS_list, columns_dict):
             state = gene_structure[i]
             if state not in state_to_prediction_column:
                 continue
-            base_score = predictions[i, state_to_prediction_column[state]]
+            # Convert before summing to avoid float16 accumulation under NumPy 2.
+            base_score = float(predictions[i, state_to_prediction_column[state]])
 
             cds_score_sum += base_score
             cds_base_num += 1
@@ -364,7 +365,7 @@ def batched(iterable, batch_size):
 def decode_and_write(potential_gene_list, chromosome_length, model_prediction_path, seq_num, cpu_num,
                      min_cds_length, min_cds_score, min_intron_length, output, show_log=False):
     results = []
-    batch_size = 16
+    batch_size = 64
     batch_iter = batched(potential_gene_list, batch_size)
 
     with ProcessPoolExecutor(max_workers=cpu_num) as executor:
